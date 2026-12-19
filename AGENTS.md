@@ -53,7 +53,8 @@ workspace support (current `main` or a release that includes it).
 
 - Conformance uses temporary workspaces and bundles; it never touches `~/.weave/index.db`.
 - `WEAVE_BIN` selects the binary. Without it, the script builds `../weave` if present and otherwise
-  looks for `weave` on `PATH`.
+  looks for `weave` on `PATH`. CI pins the released `weave@v0.13.0` build; conformance isolates
+  HOME, XDG config/cache and trust state under the temporary work directory.
 - OpenCode derives a skill ID from the directory or filename, not from frontmatter `name`. Keep the
   directory lowercase kebab-case.
 - OpenCode loads supporting files only when the skill reads them; keep `SKILL.md` short and move

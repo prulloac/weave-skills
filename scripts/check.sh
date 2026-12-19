@@ -35,7 +35,8 @@ while IFS= read -r skill; do
   done < <(grep -o 'references/[a-z0-9-]*\.md' "$skill" | sort -u || true)
 done < <(find skills -name SKILL.md | sort)
 
-bash -n install.sh
+bash -n install.sh scripts/check.sh scripts/conformance.sh
+./install.sh --help >/dev/null
 
 if command -v npx >/dev/null 2>&1; then
   npx --yes markdownlint-cli2 "**/*.md"

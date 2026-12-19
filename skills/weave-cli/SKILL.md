@@ -2,9 +2,9 @@
 name: Weave CLI
 description: Operate a Weave knowledge workspace with the CLI — create workspaces, add and remove bundles, ingest, sync, export and maintain embeddings — and route read-only search and retrieval to the Weave MCP server.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 compatibility:
-  weave: ">= 0.8.0"
+  weave: ">= 0.13.0"
   contract: "weave.contract/v1"
 ---
 
@@ -21,7 +21,9 @@ or maintain a Weave index.
   `weave_show`, `weave_backlinks`, `weave_path`, and resources.
 - Use the CLI for `workspace`, `source`, `ingest`, `rebuild`, `sync`, `export`, `embeddings`,
   `config`, `codecs` and `extensions`.
-- Never try to add a bundle through an MCP tool. MCP is read-only.
+- Never try to add a bundle through an MCP tool. MCP is read-only by default. An operator may opt
+  into the `weave_store` tool with `--allow-write` for inline stored knowledge only; it never
+  accepts a bundle path or a `source` argument and must not be used for workspace/lifecycle changes.
 
 If no Weave MCP server is connected, use the CLI for reads too, with an explicit bundle path and
 `--source` flags.
@@ -77,7 +79,8 @@ CLI reads require an explicit bundle path; use MCP when a workspace is already s
 
 ```sh
 weave export ~/notes --out ~/backup --format raw --yes --json
-weave embeddings audit --db ~/.weave/index.db --json
+weave embeddings list ~/notes --db ~/.weave/index.db --json
+weave audit ~/notes --json
 ```
 
 Continue with [references/export-maintenance.md](references/export-maintenance.md). Raw export writes

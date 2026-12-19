@@ -4,7 +4,7 @@ Reusable instructions for agents that operate a Weave knowledge workspace.
 
 Weave has two surfaces:
 
-- **MCP** — read-only search, retrieval, graph and audit tools.
+- **MCP** — read-only search, retrieval, graph and audit tools by default.
 - **CLI** — workspace creation, bundle registration, ingest, sync, export and maintenance.
 
 This repository teaches an agent when to use each, and gives it tested commands for the CLI-only
@@ -50,8 +50,9 @@ Installers are user-level and never require `sudo` or administrator rights.
 
 ## Compatibility
 
-The workspace workflows documented here require Weave `v0.8.0` or newer. The skill declares its
-minimum Weave version and `weave.contract/v1` in `SKILL.md`.
+The workspace workflows documented here require Weave `v0.13.0` or newer. The skill declares its
+minimum Weave version and `weave.contract/v1` in `SKILL.md`; CI conformance runs against the pinned
+`v0.13.0` release.
 
 For development builds:
 
@@ -61,7 +62,7 @@ go install github.com/prulloac/weave/cmd/weave@main
 
 ## Safety
 
-The skill keeps the MCP server read-only:
+The skill keeps the MCP server read-only by default (`--allow-write` only adds inline `weave_store`):
 
 - searches, shows, graph traversal and audits use MCP tools;
 - workspace and source changes use the CLI;

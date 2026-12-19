@@ -49,7 +49,8 @@ search. Fix the frontmatter and re-ingest.
 
 ## MCP connection
 
-- The server is read-only; do not look for ingest or source tools.
+- The server is read-only by default; do not look for ingest or source tools. `--allow-write` only
+  adds `weave_store` for inline stored knowledge on a single persistent bundle.
 - `weave_sources` should list aliases. If it is empty, the manifest has no sources.
 - Check that the agent launches the same binary and workspace path you tested.
 - Diagnostics go to stderr; MCP stdout must remain newline-delimited JSON-RPC.

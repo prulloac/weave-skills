@@ -33,6 +33,9 @@ weave embeddings drop <bundle> --model <model> --keep-source --db <file> --json
 Embeddings are workspace-wide in practice: run the command once per bundle with the same database
 when a workspace has several sources.
 
+MCP is read-only by default. The opt-in `weave_store` tool exposed by `--allow-write` is only for
+inline stored knowledge; use the CLI for workspace, source, ingest, sync and export operations.
+
 ## Configuration
 
 ```sh
